@@ -1,0 +1,57 @@
+# Threads
+
+Educational projects showing how to work with threads in plain Java.
+
+## Projects
+
+| Project                                      | Topic                                  | Description                                                          |
+|----------------------------------------------|----------------------------------------|----------------------------------------------------------------------|
+| `java-threads-future-runnable`               | `ExecutorService`, `Runnable`, `Future` | 2 tasks run in parallel and print messages — no result               |
+| `java-threads-future-callable`               | `ExecutorService`, `Callable`, `Future` | 2 tasks run in parallel and return messages                          |
+| `java-threads-completablefuture-runasync`    | `CompletableFuture.runAsync()`          | 2 async tasks print messages — no result                             |
+| `java-threads-completablefuture-supplyasync` | `CompletableFuture.supplyAsync()`       | 2 async tasks return messages                                        |
+| `java-threads-countdownlatch`                | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
+| `java-threads-cyclicbarrier`                 | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
+| `java-threads-semaphore`                     | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
+| `java-threads-action-export`                 | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
+| `java-threads-action-import`                 | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
+| `old`                                        | —                                       | Old projects handling threads                                        |
+
+## Companion projects
+
+| Pair                                    | Difference                                        |
+|-----------------------------------------|---------------------------------------------------|
+| `future-runnable` ↔ `future-callable`   | `Runnable` returns nothing, `Callable` returns data |
+| `runasync` ↔ `supplyasync`              | `runAsync()` returns nothing, `supplyAsync()` returns data |
+| `action-export` ↔ `action-import`       | Export returns nothing, import returns data       |
+| `countdownlatch` ↔ `cyclicbarrier`      | Latch: main thread waits for workers; barrier: workers wait for each other |
+
+## Future vs CompletableFuture
+
+| Feature               | `Future`                                   | `CompletableFuture`                                      |
+|-----------------------|--------------------------------------------|----------------------------------------------------------|
+| Since                 | Java 5                                     | Java 8                                                   |
+| How to start a task   | `executor.submit(task)`                    | `runAsync(task, executor)` / `supplyAsync(task, executor)` |
+| Get the result        | `get()` — blocks the thread                | `get()` / `join()`, or react with a callback without blocking |
+| Chain the next steps  | No                                         | Yes — `thenApply()`, `thenAccept()`, `thenCompose()`     |
+| Combine many tasks    | No — call `get()` on each one              | Yes — `allOf()`, `anyOf()`, `thenCombine()`              |
+| Handle errors         | `ExecutionException` thrown by `get()`     | `exceptionally()`, `handle()` inside the chain           |
+| Complete manually     | No                                         | Yes — `complete()`, `completeExceptionally()`            |
+
+In short:
+- `Future` — a handle to a running task. You can only wait for its result.
+- `CompletableFuture` — a `Future` you can chain, combine and complete. Good for asynchronous pipelines.
+
+### When to use which
+
+| Situation                                                      | Choice                                                        |
+|----------------------------------------------------------------|---------------------------------------------------------------|
+| Submit tasks and simply wait for their results                 | `Future` is enough (`ExecutorService.submit()` returns `Future`) |
+| React to a result without blocking the thread                  | `CompletableFuture`                                           |
+| Steps depend on each other (load → process → save)             | `CompletableFuture` (pipeline)                                |
+| Combine results of many tasks (`allOf()`, `thenCombine()`)     | `CompletableFuture`                                           |
+| Handle errors inside the chain                                 | `CompletableFuture`                                           |
+
+Note: both run tasks in other threads — `CompletableFuture` implements `Future`. In new code `CompletableFuture` is the default choice, even for simple tasks.
+
+Each project has its own `README.md` with details.
