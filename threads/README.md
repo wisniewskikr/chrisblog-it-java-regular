@@ -17,6 +17,10 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-action-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
 | `java-threads-action-completablefuture-export` | `CompletableFuture.runAsync()`, `allOf()` | Export as above, written with `CompletableFuture`                  |
 | `java-threads-action-completablefuture-import` | `CompletableFuture.supplyAsync()`, `allOf()` | Import as above, written with `CompletableFuture`               |
+| `java-virtualthreads-action-future-export`   | Virtual threads, `Future`, `Semaphore`  | `action-future-export` with one virtual thread per task, max 4 saves at once |
+| `java-virtualthreads-action-future-import`   | Virtual threads, `Future`, `Semaphore`  | `action-future-import` with one virtual thread per task, max 4 loads at once |
+| `java-virtualthreads-action-completablefuture-export` | Virtual threads, `CompletableFuture`, `Semaphore` | `action-completablefuture-export` with one virtual thread per task |
+| `java-virtualthreads-action-completablefuture-import` | Virtual threads, `CompletableFuture`, `Semaphore` | `action-completablefuture-import` with one virtual thread per task |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
@@ -28,6 +32,7 @@ Educational projects showing how to work with threads in plain Java.
 | `action-future-export` ↔ `action-future-import` | Export returns nothing, import returns data       |
 | `action-completablefuture-export` ↔ `action-completablefuture-import` | `runAsync()` returns nothing, `supplyAsync()` returns data |
 | `action-future-*` ↔ `action-completablefuture-*` | Same scenario: `Future` vs `CompletableFuture`   |
+| `java-threads-action-*` ↔ `java-virtualthreads-action-*` | Same scenario: pool of 4 platform threads vs one virtual thread per task + `Semaphore(4)` |
 | `countdownlatch` ↔ `cyclicbarrier`              | Latch: main thread waits for workers; barrier: workers wait for each other |
 
 ## Future vs CompletableFuture
@@ -105,5 +110,6 @@ Thread.ofVirtual().name("worker").start(task);
 | Limiting concurrency   | Pool size, e.g. `newFixedThreadPool(4)` | Do not pool them — use a `Semaphore`, e.g. `new Semaphore(4)`        |
 | Closing the executor   | `shutdown()` / `shutdownNow()`       | `try-with-resources` — `ExecutorService` is `AutoCloseable` since Java 19 |
 | Thread name            | `pool-1-thread-3`                    | Empty by default — print `Thread.currentThread()` or name them with `Thread.ofVirtual().name("export-", 0).factory()` |
+| `CompletableFuture`    | `runAsync(task)` uses `ForkJoinPool.commonPool()` | Always pass the executor — `runAsync(task, executor)`, `thenApplyAsync(fn, executor)` — or tasks run on platform threads |
 
 Each project has its own `README.md` with details.
