@@ -51,7 +51,7 @@ Export finished.
 ## Project structure
 
 ```
-java-threads-action-export/
+java-threads-action-future-export/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

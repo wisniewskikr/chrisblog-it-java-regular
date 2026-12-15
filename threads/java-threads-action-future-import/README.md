@@ -3,7 +3,7 @@
 Educational project showing how to work with threads in plain Java using **ExecutorService**, **Callable** and **Future**.
 It simulates an import: 10 records are "loaded" in parallel (e.g. from an external system), progress is printed as each load finishes, and all loaded records are collected at the end.
 
-Companion of `java-threads-action-export`. The difference: export tasks return nothing (`Runnable`), import tasks return data (`Callable` → `Future`).
+Companion of `java-threads-action-future-export`. The difference: export tasks return nothing (`Runnable`), import tasks return data (`Callable` → `Future`).
 
 ## Classes
 
@@ -52,7 +52,7 @@ Import finished. Imported records: [Record-1, Record-2, ..., Record-10]
 ## Project structure
 
 ```
-java-threads-action-import/
+java-threads-action-future-import/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

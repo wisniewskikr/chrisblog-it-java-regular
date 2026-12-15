@@ -13,18 +13,18 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-countdownlatch`                | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
 | `java-threads-cyclicbarrier`                 | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
 | `java-threads-semaphore`                     | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
-| `java-threads-action-export`                 | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
-| `java-threads-action-import`                 | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
+| `java-threads-action-future-export`          | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
+| `java-threads-action-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
 
-| Pair                                    | Difference                                        |
-|-----------------------------------------|---------------------------------------------------|
-| `future-runnable` ↔ `future-callable`   | `Runnable` returns nothing, `Callable` returns data |
-| `runasync` ↔ `supplyasync`              | `runAsync()` returns nothing, `supplyAsync()` returns data |
-| `action-export` ↔ `action-import`       | Export returns nothing, import returns data       |
-| `countdownlatch` ↔ `cyclicbarrier`      | Latch: main thread waits for workers; barrier: workers wait for each other |
+| Pair                                            | Difference                                        |
+|-------------------------------------------------|---------------------------------------------------|
+| `future-runnable` ↔ `future-callable`           | `Runnable` returns nothing, `Callable` returns data |
+| `runasync` ↔ `supplyasync`                      | `runAsync()` returns nothing, `supplyAsync()` returns data |
+| `action-future-export` ↔ `action-future-import` | Export returns nothing, import returns data       |
+| `countdownlatch` ↔ `cyclicbarrier`              | Latch: main thread waits for workers; barrier: workers wait for each other |
 
 ## Future vs CompletableFuture
 
