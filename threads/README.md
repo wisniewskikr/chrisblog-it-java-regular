@@ -101,6 +101,11 @@ Virtual threads run on a small pool of platform threads (carrier threads, a `For
 When a virtual thread blocks, the JVM takes it off its carrier, and the carrier runs another virtual thread.
 When the operation finishes, the virtual thread continues on any free carrier.
 
+### Pool vs Carrier
+
+A carrier is not a replacement for a pool. It is a platform thread from a pool managed by the JVM.
+A virtual thread "gets on" a carrier while it runs code, and "gets off" while it waits.
+
 ### When they help
 
 | Good fit                                              | Poor fit                          |
