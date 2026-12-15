@@ -67,6 +67,23 @@ Note: both run tasks in other threads — `CompletableFuture` implements `Future
 
 Lightweight threads managed by the JVM, not by the operating system. Final since **Java 21** (JEP 444; preview in Java 19–20).
 
+### Thread vs virtual thread
+
+| Term             | What it is                                                                                       |
+|------------------|--------------------------------------------------------------------------------------------------|
+| Thread           | An independent path of execution — its own stack of method calls, running alongside other code   |
+| Platform thread  | Classic Java thread (before Java 21 the only kind). A thin wrapper around one OS thread           |
+| Virtual thread   | Also a `java.lang.Thread`, but not tied to an OS thread. The JVM runs many of them on a few OS threads |
+
+Analogy: platform threads are waiters, each assigned to one table — while the kitchen cooks, the waiter just stands and waits.
+Virtual threads are orders — a few waiters serve many orders and take the next one while the kitchen cooks.
+
+What stays the same:
+- Same class (`Thread`) and same API — `sleep()`, `join()`, `interrupt()`, `ThreadLocal`, `synchronized`
+- Same programming style — plain blocking code, no callbacks needed
+
+What differs:
+
 | Feature                          | Platform thread (classic)               | Virtual thread                                              |
 |----------------------------------|-----------------------------------------|-------------------------------------------------------------|
 | Managed by                       | Operating system (1:1 with an OS thread) | JVM                                                        |
@@ -74,6 +91,9 @@ Lightweight threads managed by the JVM, not by the operating system. Final since
 | How many at once                 | Thousands                               | Millions                                                    |
 | While waiting (`sleep`, I/O, DB) | Blocks the OS thread                    | JVM unmounts it; the OS thread runs another task            |
 | Thread pool                      | Needed — threads are expensive          | Not needed — one new thread per task                        |
+| Daemon                           | Configurable                            | Always daemon — JVM does not wait for them at exit          |
+| Priority                         | Configurable                            | Always normal — `setPriority()` has no effect               |
+| How to check                     | `thread.isVirtual()` returns `false`    | `thread.isVirtual()` returns `true`                         |
 
 ### How it works
 
@@ -89,6 +109,22 @@ When the operation finishes, the virtual thread continues on any free carrier.
 | A very large number of concurrent tasks               | A few heavy calculations          |
 
 Virtual threads do not make code faster — they let many more waiting tasks run at once.
+
+### Why not for computing
+
+The advantage of platform threads for computing: virtual threads give nothing here, and they have several drawbacks.
+
+| Drawback                    | Explanation                                                                                                   |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------|
+| No preemption               | A virtual thread gives up its carrier only when it blocks — and computing never blocks. A long calculation holds the carrier until it ends. The OS time-slices platform threads, so others get CPU time too. |
+| Starving other tasks        | When calculations take all carriers, every other virtual thread in the JVM waits. This includes quick tasks, e.g. handling HTTP requests. Responses are delayed, though these tasks need almost no CPU. |
+| Shared carrier pool         | All virtual threads in the JVM share one carrier pool, by default as big as the number of cores. Computing cannot be isolated from I/O tasks. A separate pool of platform threads gives that isolation. |
+| No natural limit            | A pool of platform threads limits concurrent tasks by itself, e.g. to the number of cores. You can create millions of virtual threads, all fighting for the same cores. The limit must be added by hand, e.g. with a `Semaphore`. |
+| No priorities               | Virtual threads always have normal priority — `setPriority()` has no effect. You cannot mark some calculations as more important. With platform threads priority is at least a hint for the OS. |
+| No tools for computing      | `ForkJoinPool` and `parallelStream()` split work across cores, and idle threads take tasks from busy ones (work stealing). Virtual threads have no such mechanism. They were designed for waiting, not computing. |
+| Extra overhead              | Mounting and unmounting a thread and moving its stack to the heap cost a little. For I/O this is nothing compared to waiting. For pure computing it is a cost with no gain. |
+
+For computing use `Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())`, `ForkJoinPool` or `parallelStream()`.
 
 ### How to create them
 
