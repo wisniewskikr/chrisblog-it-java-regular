@@ -1,15 +1,55 @@
 ## Goal
 
-Goal of this project is to create multiple thread example with usage **ExecutorService**, **Future** and **Runnable** interface.
+Educational project showing how to work with threads in plain Java using **ExecutorService**, **Runnable** and **Future**.
+Two tasks run in parallel and each prints a message. The main thread waits for both.
 
-## Explanation
+Companion of `java-threads-future-callable`. The difference: `Runnable` returns nothing, `Callable` returns data (`Future<String>`).
 
-**Future.submit()** method accepts Runnable (witout any result) or Callable (with a result) interface. 
+## Classes
 
-## Hints
+| Class                | Responsibility                                                         |
+|----------------------|------------------------------------------------------------------------|
+| `Main`               | Entry point — creates a pool of 2 threads, submits 2 tasks, waits for both |
+| `HelloWorldRunnable` | `run()` — prints a message with the thread name                        |
 
-Hints:
-* Create ExecutorService using Executors helper class
-* Call ExecutorService.submit() method. Object Future should be received as a result
-* Call Future.get() to run new threads
-* Call ExecutorService.shutdown() to close threads
+## Key concepts
+
+| Concept                           | Where                | Why                                                            |
+|-----------------------------------|----------------------|----------------------------------------------------------------|
+| `Executors.newFixedThreadPool(2)` | `Main`               | Pool of 2 reusable threads                                     |
+| `Runnable`                        | `HelloWorldRunnable` | Task with no result; cannot throw checked exceptions           |
+| `executor.submit(runnable)`       | `Main`               | Queues a task; gives back a `Future<?>`                        |
+| `Future.get()`                    | `Main`               | Waits for the task to finish (result is `null`)                |
+| `ExecutionException`              | `Main`               | Thrown by `get()` when the task failed — wraps the real cause  |
+| `executor.shutdown()`             | `Main`               | Closes the pool — without it the JVM would not exit            |
+
+## Requirements
+
+* Java 21 (works with Java 8+)
+
+## Run
+
+```
+javac -d bin src/*.java
+java -cp bin Main
+```
+
+## Example output
+
+Tasks finish in random order:
+
+```
+Hello World, pool-1-thread-1
+Hello World, pool-1-thread-2
+```
+
+## Project structure
+
+```
+java-threads-future-runnable/
+├── .vscode/settings.json
+├── src/
+│   ├── Main.java
+│   └── HelloWorldRunnable.java
+└── README.md
+```

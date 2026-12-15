@@ -1,14 +1,55 @@
 ## Goal
 
-Goal of this project is to create multiple thread example with usage **ExecutorService** and **CompletableFuture** with method **runAsync()** (this method does not return anything).
+Educational project showing how to work with threads in plain Java using **ExecutorService** and **CompletableFuture.runAsync()**.
+Two tasks run in parallel and each prints a message. `runAsync()` returns no result.
 
-## Explanation
+Companion of `java-threads-completablefuture-supplyasync`. The difference: `runAsync()` returns nothing (`CompletableFuture<Void>`), `supplyAsync()` returns data (`CompletableFuture<String>`).
 
-**CompletableFuture.runAsync()** method starts threads and **CompletableFuture.join()** waits for all results.
+## Classes
 
-## Hints
+| Class                | Responsibility                                                                    |
+|----------------------|-----------------------------------------------------------------------------------|
+| `Main`               | Entry point — creates a pool of 2 threads, starts 2 tasks, waits for both         |
+| `HelloWorldRunAsync` | `runAsync(executor)` — starts a task that prints a message with the thread name   |
 
-Hints:
-* Create ExecutorService using Executors helper class
-* Call CompletableFuture.runAsync() and get CompletableFuture<Void> using ExecutorService as an argument
-* Call ComletableFuture.allOf() and ComletableFuture.join()
+## Key concepts
+
+| Concept                                     | Where                | Why                                                        |
+|---------------------------------------------|----------------------|------------------------------------------------------------|
+| `Executors.newFixedThreadPool(2)`           | `Main`               | Pool of 2 reusable threads                                 |
+| `CompletableFuture.runAsync(task, executor)` | `HelloWorldRunAsync` | Starts a task with no result on the given pool             |
+| `CompletableFuture<Void>`                   | `HelloWorldRunAsync` | Handle to the running task — no value to return            |
+| `CompletableFuture.allOf(...)`              | `Main`               | Combines several futures into one                          |
+| `join()`                                    | `Main`               | Main thread waits until all tasks finish                   |
+| `executor.shutdown()`                       | `Main`               | Closes the pool — without it the JVM would not exit        |
+
+## Requirements
+
+* Java 21 (works with Java 8+)
+
+## Run
+
+```
+javac -d bin src/*.java
+java -cp bin Main
+```
+
+## Example output
+
+Tasks finish in random order:
+
+```
+Hello World, pool-1-thread-2
+Hello World, pool-1-thread-1
+```
+
+## Project structure
+
+```
+java-threads-completablefuture-runasync/
+├── .vscode/settings.json
+├── src/
+│   ├── Main.java
+│   └── HelloWorldRunAsync.java
+└── README.md
+```
