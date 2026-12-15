@@ -58,4 +58,52 @@ In short:
 
 Note: both run tasks in other threads — `CompletableFuture` implements `Future`. In new code `CompletableFuture` is the default choice, even for simple tasks.
 
+## Virtual threads
+
+Lightweight threads managed by the JVM, not by the operating system. Final since **Java 21** (JEP 444; preview in Java 19–20).
+
+| Feature                          | Platform thread (classic)               | Virtual thread                                              |
+|----------------------------------|-----------------------------------------|-------------------------------------------------------------|
+| Managed by                       | Operating system (1:1 with an OS thread) | JVM                                                        |
+| Cost                             | High — ~1 MB stack, slow to create      | Low — a few hundred bytes, created instantly                |
+| How many at once                 | Thousands                               | Millions                                                    |
+| While waiting (`sleep`, I/O, DB) | Blocks the OS thread                    | JVM unmounts it; the OS thread runs another task            |
+| Thread pool                      | Needed — threads are expensive          | Not needed — one new thread per task                        |
+
+### How it works
+
+Virtual threads run on a small pool of platform threads (carrier threads, a `ForkJoinPool`).
+When a virtual thread blocks, the JVM takes it off its carrier, and the carrier runs another virtual thread.
+When the operation finishes, the virtual thread continues on any free carrier.
+
+### When they help
+
+| Good fit                                              | Poor fit                          |
+|-------------------------------------------------------|-----------------------------------|
+| Tasks that mostly **wait** (I/O, database, HTTP, `sleep`) | Tasks that mostly **compute** (CPU) |
+| A very large number of concurrent tasks               | A few heavy calculations          |
+
+Virtual threads do not make code faster — they let many more waiting tasks run at once.
+
+### How to create them
+
+```java
+// Executor: one new virtual thread per task
+try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    executor.submit(task);
+} // close() waits for submitted tasks
+
+// Single thread
+Thread.startVirtualThread(task);
+Thread.ofVirtual().name("worker").start(task);
+```
+
+### Things to know
+
+| Topic                  | Platform threads                     | Virtual threads                                                        |
+|------------------------|--------------------------------------|------------------------------------------------------------------------|
+| Limiting concurrency   | Pool size, e.g. `newFixedThreadPool(4)` | Do not pool them — use a `Semaphore`, e.g. `new Semaphore(4)`        |
+| Closing the executor   | `shutdown()` / `shutdownNow()`       | `try-with-resources` — `ExecutorService` is `AutoCloseable` since Java 19 |
+| Thread name            | `pool-1-thread-3`                    | Empty by default — print `Thread.currentThread()` or name them with `Thread.ofVirtual().name("export-", 0).factory()` |
+
 Each project has its own `README.md` with details.
