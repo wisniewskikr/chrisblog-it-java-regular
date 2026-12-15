@@ -15,6 +15,8 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-semaphore`                     | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
 | `java-threads-action-future-export`          | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
 | `java-threads-action-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
+| `java-threads-action-completablefuture-export` | `CompletableFuture.runAsync()`, `allOf()` | Export as above, written with `CompletableFuture`                  |
+| `java-threads-action-completablefuture-import` | `CompletableFuture.supplyAsync()`, `allOf()` | Import as above, written with `CompletableFuture`               |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
@@ -24,6 +26,8 @@ Educational projects showing how to work with threads in plain Java.
 | `future-runnable` ↔ `future-callable`           | `Runnable` returns nothing, `Callable` returns data |
 | `runasync` ↔ `supplyasync`                      | `runAsync()` returns nothing, `supplyAsync()` returns data |
 | `action-future-export` ↔ `action-future-import` | Export returns nothing, import returns data       |
+| `action-completablefuture-export` ↔ `action-completablefuture-import` | `runAsync()` returns nothing, `supplyAsync()` returns data |
+| `action-future-*` ↔ `action-completablefuture-*` | Same scenario: `Future` vs `CompletableFuture`   |
 | `countdownlatch` ↔ `cyclicbarrier`              | Latch: main thread waits for workers; barrier: workers wait for each other |
 
 ## Future vs CompletableFuture
