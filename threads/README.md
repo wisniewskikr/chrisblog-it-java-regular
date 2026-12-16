@@ -23,6 +23,15 @@ Educational projects showing how to work with threads in plain Java.
 | `java-virtualthreads-action-completablefuture-import` | Virtual threads, `CompletableFuture`, `Semaphore` | `action-completablefuture-import` with one virtual thread per task |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
+## Planned projects
+
+| Project                                | Topic                      | Description                                                        |
+|----------------------------------------|----------------------------|--------------------------------------------------------------------|
+| `java-threads-lock-race-condition`     | `count++` without a lock   | 2 threads increment a counter 10 000 times each — result < 20 000  |
+| `java-threads-lock-synchronized`       | `synchronized`             | The same counter, protected with `synchronized` — result = 20 000  |
+| `java-threads-lock-atomic`             | `AtomicInteger`            | The same counter, without a lock — result = 20 000                 |
+| `java-threads-lock-reentrantlock`      | `ReentrantLock`, `tryLock()` | The same counter, protected with a lock that can time out        |
+
 ## Companion projects
 
 | Pair                                            | Difference                                        |
