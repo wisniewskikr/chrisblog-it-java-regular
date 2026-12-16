@@ -115,19 +115,15 @@ A virtual thread "gets on" a carrier while it runs code, and "gets off" while it
 
 Virtual threads do not make code faster — they let many more waiting tasks run at once.
 
-### Why not for computing
+### Virtual Threads - Why for waiting
 
-The advantage of platform threads for computing: virtual threads give nothing here, and they have several drawbacks.
+- A waiting platform thread holds a whole OS thread (~1 MB stack) — so only thousands can exist.
+- A waiting virtual thread gets off its carrier (an OS thread), so it does not block it, and costs only a few hundred bytes — so millions can exist.
 
-| Drawback                    | Explanation                                                                                                   |
-|-----------------------------|---------------------------------------------------------------------------------------------------------------|
-| No preemption               | A virtual thread gives up its carrier only when it blocks — and computing never blocks. A long calculation holds the carrier until it ends. The OS time-slices platform threads, so others get CPU time too. |
-| Starving other tasks        | When calculations take all carriers, every other virtual thread in the JVM waits. This includes quick tasks, e.g. handling HTTP requests. Responses are delayed, though these tasks need almost no CPU. |
-| Shared carrier pool         | All virtual threads in the JVM share one carrier pool, by default as big as the number of cores. Computing cannot be isolated from I/O tasks. A separate pool of platform threads gives that isolation. |
-| No natural limit            | A pool of platform threads limits concurrent tasks by itself, e.g. to the number of cores. You can create millions of virtual threads, all fighting for the same cores. The limit must be added by hand, e.g. with a `Semaphore`. |
-| No priorities               | Virtual threads always have normal priority — `setPriority()` has no effect. You cannot mark some calculations as more important. With platform threads priority is at least a hint for the OS. |
-| No tools for computing      | `ForkJoinPool` and `parallelStream()` split work across cores, and idle threads take tasks from busy ones (work stealing). Virtual threads have no such mechanism. They were designed for waiting, not computing. |
-| Extra overhead              | Mounting and unmounting a thread and moving its stack to the heap cost a little. For I/O this is nothing compared to waiting. For pure computing it is a cost with no gain. |
+### Virtual Threads - Why not for computing
+
+- A computing platform thread is time-sliced by the OS (it gets a few milliseconds of CPU, then the OS interrupts it and runs another thread) — so other threads get CPU time too.
+- A computing virtual thread never blocks, so it does not get off its carrier (an OS thread) until it ends — when calculations take all carriers (one per core), every other virtual thread in the JVM waits.
 
 For computing use `Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors())`, `ForkJoinPool` or `parallelStream()`.
 
