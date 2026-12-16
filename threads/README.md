@@ -217,4 +217,40 @@ In short: a **lock** protects data from being changed at the same time; a **sema
 - Call `release()` in `finally` — otherwise permits leak and the semaphore slowly blocks everything
 - `new Semaphore(n, true)` — **fair** mode: permits are given in FIFO order, at the cost of performance
 
+## CountDownLatch
+
+`java.util.concurrent.CountDownLatch` is a counter that counts down. A thread waits until the counter reaches 0.
+
+### Use cases
+
+| Situation           | Count              | How it works                                                                       |
+|---------------------|--------------------|------------------------------------------------------------------------------------|
+| Application startup | Number of services | Wait until the database, cache and queue are ready, then accept traffic            |
+| Import / export     | Number of batches  | 10 batches saved in parallel, then print "Done"                                    |
+| Multithreaded tests | `1`                | 100 threads wait on `await()`; the test calls `countDown()` and all start at once — easier to trigger a race condition |
+
+### Example: start signal in a test
+
+```java
+CountDownLatch start = new CountDownLatch(1);   // "start" signal
+CountDownLatch done  = new CountDownLatch(100); // end of 100 threads
+
+for (int i = 0; i < 100; i++) {
+    executor.submit(() -> {
+        try {
+            start.await();          // every thread waits for the signal
+            counter.increment();    // code under test
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } finally {
+            done.countDown();
+        }
+    });
+}
+
+start.countDown();  // all threads start at once
+done.await();       // wait until they finish
+assertEquals(100, counter.get());
+```
+
 Each project has its own `README.md` with details.
