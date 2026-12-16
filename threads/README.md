@@ -149,4 +149,72 @@ Thread.ofVirtual().name("worker").start(task);
 | Thread name            | `pool-1-thread-3`                    | Empty by default — print `Thread.currentThread()` or name them with `Thread.ofVirtual().name("export-", 0).factory()` |
 | `CompletableFuture`    | `runAsync(task)` uses `ForkJoinPool.commonPool()` | Always pass the executor — `runAsync(task, executor)`, `thenApplyAsync(fn, executor)` — or tasks run on platform threads |
 
+## Semaphore
+
+`java.util.concurrent.Semaphore` is a counter of permits. It limits how many threads may use a resource **at the same time**.
+
+### How it works
+
+| Operation          | What it does                                                    |
+|--------------------|-----------------------------------------------------------------|
+| `new Semaphore(n)` | Creates a semaphore with `n` permits                            |
+| `acquire()`        | Takes a permit; if none is free, the thread **waits**           |
+| `release()`        | Returns a permit and wakes up a waiting thread                  |
+
+Analogy: a parking lot with 3 spaces. Entering is `acquire()`, leaving is `release()`. The 4th car waits until someone leaves.
+
+### Example
+
+```java
+Semaphore semaphore = new Semaphore(3); // max 3 threads at once
+
+Runnable task = () -> {
+    try {
+        semaphore.acquire();
+        try {
+            System.out.println(Thread.currentThread().getName() + " is working");
+            Thread.sleep(1000);
+        } finally {
+            semaphore.release(); // always in finally
+        }
+    } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+    }
+};
+
+try (var executor = Executors.newFixedThreadPool(10)) {
+    for (int i = 0; i < 10; i++) executor.submit(task);
+}
+```
+
+10 tasks are submitted, but only 3 work at the same time — the rest wait for a permit.
+
+### Semaphore vs lock
+
+In short: a **lock** protects data from being changed at the same time; a **semaphore** limits how many threads use a resource at once.
+
+| Feature           | `Semaphore`                              | `synchronized` / `ReentrantLock`        |
+|-------------------|------------------------------------------|-----------------------------------------|
+| Threads at once   | N                                        | 1                                       |
+| Owner             | None — any thread may call `release()`   | Only the locking thread may unlock      |
+| Typical use       | Limit access to a pool of resources      | Protect a critical section              |
+
+`new Semaphore(1)` (binary semaphore) works like a lock, but has no owner.
+
+### Semaphore vs lock - Rule
+
+- **Lock** — "only one at a time, or we break the data"
+- **Semaphore** — "at most N at a time, because the resource cannot handle more"
+
+### When to use
+
+- Limit concurrent calls — e.g. max 5 requests to an external API at once
+- Pool of resources — connections, licenses
+- Virtual threads — there is no pool limiting them, so `Semaphore` is the recommended way to limit concurrency
+
+### Things to know
+
+- Call `release()` in `finally` — otherwise permits leak and the semaphore slowly blocks everything
+- `new Semaphore(n, true)` — **fair** mode: permits are given in FIFO order, at the cost of performance
+
 Each project has its own `README.md` with details.
