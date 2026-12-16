@@ -45,7 +45,7 @@ Hello World, Main Thread!
 ## Project structure
 
 ```
-java-threads-countdownlatch/
+java-threads-synchronizer-countdownlatch/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

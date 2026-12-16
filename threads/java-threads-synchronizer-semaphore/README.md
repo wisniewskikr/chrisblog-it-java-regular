@@ -43,7 +43,7 @@ Hello World, pool-1-thread-2
 ## Project structure
 
 ```
-java-threads-semaphore/
+java-threads-synchronizer-semaphore/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

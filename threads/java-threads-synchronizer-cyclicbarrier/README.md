@@ -3,7 +3,7 @@
 Educational project showing how to work with threads in plain Java using **CyclicBarrier**.
 Two tasks work for a random time (up to 1 second) and wait for each other at a barrier. When both arrive, a barrier action runs.
 
-Difference from `java-threads-countdownlatch`: there the main thread waits for workers; here workers wait for each other.
+Difference from `java-threads-synchronizer-countdownlatch`: there the main thread waits for workers; here workers wait for each other.
 
 ## Classes
 
@@ -48,7 +48,7 @@ All threads have reached the barrier and can proceed.
 ## Project structure
 
 ```
-java-threads-cyclicbarrier/
+java-threads-synchronizer-cyclicbarrier/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

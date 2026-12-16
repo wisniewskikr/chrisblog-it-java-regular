@@ -10,9 +10,9 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-future-callable`               | `ExecutorService`, `Callable`, `Future` | 2 tasks run in parallel and return messages                          |
 | `java-threads-completablefuture-runasync`    | `CompletableFuture.runAsync()`          | 2 async tasks print messages — no result                             |
 | `java-threads-completablefuture-supplyasync` | `CompletableFuture.supplyAsync()`       | 2 async tasks return messages                                        |
-| `java-threads-countdownlatch`                | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
-| `java-threads-cyclicbarrier`                 | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
-| `java-threads-semaphore`                     | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
+| `java-threads-synchronizer-countdownlatch`   | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
+| `java-threads-synchronizer-cyclicbarrier`    | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
+| `java-threads-synchronizer-semaphore`        | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
 | `java-threads-action-future-export`          | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
 | `java-threads-action-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
 | `java-threads-action-completablefuture-export` | `CompletableFuture.runAsync()`, `allOf()` | Export as above, written with `CompletableFuture`                  |
