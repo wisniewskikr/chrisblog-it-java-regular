@@ -253,4 +253,57 @@ done.await();       // wait until they finish
 assertEquals(100, counter.get());
 ```
 
+## CyclicBarrier
+
+`java.util.concurrent.CyclicBarrier` is a meeting point. N threads wait for each other at `await()`. When the last one arrives, all of them continue.
+"Cyclic": after the threads pass, the barrier resets on its own and can be used again.
+
+### Use cases
+
+| Situation                  | Count             | How it works                                                                         |
+|----------------------------|-------------------|--------------------------------------------------------------------------------------|
+| Calculations in steps      | Number of threads | Each thread computes its part of step 1; nobody starts step 2 until all finish step 1 |
+| Split data, merge results  | Number of parts   | 4 threads process 4 parts; the barrier action merges the results                      |
+| Multiplayer game           | Number of players | Each round starts only when all players are ready — the same barrier every round      |
+
+### Example: calculations in steps
+
+```java
+CyclicBarrier barrier = new CyclicBarrier(3,
+        () -> System.out.println("Step done - merge results")); // barrier action
+
+for (int i = 0; i < 3; i++) {
+    int part = i;
+    executor.submit(() -> {
+        try {
+            for (int step = 1; step <= 5; step++) {
+                compute(part, step);  // each thread computes its part
+                barrier.await();      // wait for the others
+            }                         // barrier resets - reused in the next step
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (BrokenBarrierException e) {
+            // another thread failed or was interrupted while waiting
+        }
+    });
+}
+```
+
+3 threads go through 5 steps together — the same barrier is used 5 times.
+The barrier action runs once per step (5 times in total), in the last thread that arrives, before the others continue.
+
+### CountDownLatch vs CyclicBarrier
+
+| Feature        | `CountDownLatch`                            | `CyclicBarrier`                               |
+|----------------|---------------------------------------------|-----------------------------------------------|
+| Who waits      | Main thread waits for workers               | Workers wait for each other                   |
+| How to count   | `countDown()` — does not wait               | `await()` — counts and waits                  |
+| Reuse          | No — once at 0, stays open                  | Yes — resets after each pass                  |
+| Action at end  | No                                          | Yes — optional barrier action                 |
+
+### Things to know
+
+- The thread pool must have at least N threads — otherwise threads wait at the barrier forever (deadlock)
+- If one thread is interrupted or times out, the barrier is **broken** — the others get `BrokenBarrierException`
+
 Each project has its own `README.md` with details.
