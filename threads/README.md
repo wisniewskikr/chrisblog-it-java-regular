@@ -50,16 +50,11 @@ Educational projects showing how to work with threads in plain Java.
 | `java-virtualthreads-scopedvalue`            | `ScopedValue` (preview in Java 21)      | The same current user, bound to a scope — no leak possible           |
 | `java-virtualthreads-structured-concurrency` | `StructuredTaskScope` (preview)         | User and orders loaded in parallel — one failure cancels the other   |
 | `java-threads-synchronizer-phaser`           | `Phaser`                                | Hikers walk 3 stages — one leaves, one joins on the way              |
+| `java-threads-thread-basics`                 | `Thread`, `start()`, `join()`, daemon   | 2 threads created by hand — `start()` vs `run()`, waiting with `join()` |
+| `java-threads-future-lost-exception`         | `submit()` without `get()`, `UncaughtExceptionHandler` | Task throws an exception, nobody calls `get()` — the error is lost |
+| `java-threads-executor-rejection`            | `ThreadPoolExecutor`, `RejectedExecutionHandler` | Bounded queue full — `AbortPolicy` rejects, `CallerRunsPolicy` slows the producer |
+| `java-virtualthreads-scale`                  | `newVirtualThreadPerTaskExecutor()`     | 10 000 tasks sleep 1 s — pool of 100 threads ~100 s, virtual threads ~1 s |
 | `old`                                        | —                                       | Old projects handling threads                                        |
-
-## Planned projects
-
-| Project                              | Topic                                                  | Description                                                                       | Companion                                    |
-|--------------------------------------|--------------------------------------------------------|-----------------------------------------------------------------------------------|----------------------------------------------|
-| `java-threads-thread-basics`         | `Thread`, `start()`, `join()`, daemon                  | 2 threads created by hand — `start()` vs `run()`, waiting with `join()`           | `future-runnable` — by hand vs from a pool   |
-| `java-threads-future-lost-exception` | `submit()` without `get()`, `UncaughtExceptionHandler` | Task throws an exception, nobody calls `get()` — the error is lost                | `future-exception` — error passed on vs lost |
-| `java-threads-executor-rejection`    | `ThreadPoolExecutor`, `RejectedExecutionHandler`       | Bounded queue full — `AbortPolicy` rejects, `CallerRunsPolicy` slows the producer | —                                            |
-| `java-virtualthreads-scale`          | `newVirtualThreadPerTaskExecutor()`                    | 10 000 tasks sleep 1 s — pool of 100 threads ~100 s, virtual threads ~1 s         | `virtualthreads-*-export/import` — limit of 4 vs no limit |
 
 ## Companion projects
 
@@ -92,6 +87,9 @@ Educational projects showing how to work with threads in plain Java.
 | `threadlocal` ↔ `scopedvalue`                   | Mutable per-thread value vs immutable value bound to a scope |
 | `cyclicbarrier` ↔ `phaser`                      | Fixed number of parties vs parties can join and leave |
 | `completablefuture-chain` ↔ `structured-concurrency` | Failure does not cancel other tasks vs failure cancels the whole scope |
+| `thread-basics` ↔ `future-runnable`             | Threads created by hand vs taken from a pool      |
+| `future-exception` ↔ `future-lost-exception`    | Error passed on by `get()` vs lost when nobody calls `get()` |
+| `virtualthreads-*-export/import` ↔ `virtualthreads-scale` | Limit of 4 (`Semaphore`) vs no limit — 10 000 at once |
 
 ## Future vs CompletableFuture
 
