@@ -25,6 +25,8 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-lock-synchronized`             | `synchronized`                          | The same counter, protected with `synchronized` — result = 20 000    |
 | `java-threads-lock-atomic`                   | `AtomicInteger`                         | The same counter, without a lock — result = 20 000                   |
 | `java-threads-lock-reentrantlock`            | `ReentrantLock`, `tryLock()`            | The same counter, protected with a lock that can time out — result = 20 000 |
+| `java-threads-visibility-problem`            | Plain `boolean` flag                    | Worker thread may never see `running = false` — loop does not stop   |
+| `java-threads-visibility-volatile`           | `volatile`                              | The same flag, `volatile` — worker always stops                      |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
@@ -41,6 +43,8 @@ Educational projects showing how to work with threads in plain Java.
 | `lock-race-condition` ↔ `lock-synchronized`     | Same counter: no lock (increments lost) vs `synchronized` (always 20 000) |
 | `lock-synchronized` ↔ `lock-atomic`             | Same counter: lock (`synchronized`) vs no lock (`AtomicInteger`, CAS) |
 | `lock-synchronized` ↔ `lock-reentrantlock`      | Same counter: implicit lock vs explicit lock with timeout (`tryLock()`) |
+| `visibility-problem` ↔ `visibility-volatile`    | Same flag: plain field (change may be invisible) vs `volatile` (always visible) |
+| `visibility-volatile` ↔ `lock-atomic`           | `volatile` gives visibility only; `AtomicInteger` gives visibility and atomicity |
 
 ## Future vs CompletableFuture
 
