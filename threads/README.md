@@ -37,6 +37,12 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-producer-consumer-blockingqueue` | `BlockingQueue`                       | The same scenario with `ArrayBlockingQueue`                          |
 | `java-threads-collection-hashmap-problem`    | `HashMap` used by many threads          | Word counter — counts and entries lost                               |
 | `java-threads-collection-concurrenthashmap`  | `ConcurrentHashMap`, `merge()`          | The same word counter — correct result                               |
+| `java-threads-collection-arraylist-problem`  | `ArrayList` used by many threads        | 2 threads add 10 000 records each — records lost                     |
+| `java-threads-collection-synchronizedlist`   | `Collections.synchronizedList()`        | The same records — always 20 000                                     |
+| `java-threads-collection-arraylist-iteration-problem` | Iterating an `ArrayList` while another thread adds | Newsletters to subscribers — `ConcurrentModificationException` |
+| `java-threads-collection-copyonwritearraylist` | `CopyOnWriteArrayList`                | The same newsletters — snapshot iterator, all sent                   |
+| `java-threads-collection-hashset-problem`    | `HashSet` used by many threads          | Unique users counter — duplicates and lost users                     |
+| `java-threads-collection-concurrentset`      | `ConcurrentHashMap.newKeySet()`         | The same unique users counter — correct result                       |
 | `java-threads-lock-readwritelock`            | `ReentrantReadWriteLock`                | 3 readers read at once, 1 writer writes alone                        |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
@@ -62,6 +68,11 @@ Educational projects showing how to work with threads in plain Java.
 | `deadlock-problem` ↔ `deadlock-lock-order`      | Opposite lock order (hangs) vs fixed order (works) |
 | `producer-consumer-waitnotify` ↔ `producer-consumer-blockingqueue` | Hand-written buffer vs ready-made `BlockingQueue` |
 | `collection-hashmap-problem` ↔ `collection-concurrenthashmap` | Same counter: entries lost vs always correct |
+| `collection-arraylist-problem` ↔ `collection-synchronizedlist` | Same records: lost vs always 20 000 |
+| `collection-arraylist-iteration-problem` ↔ `collection-copyonwritearraylist` | Same newsletters: iteration fails vs snapshot iteration |
+| `collection-synchronizedlist` ↔ `collection-copyonwritearraylist` | One lock, good for many writes vs copy on write, good for many reads |
+| `collection-hashset-problem` ↔ `collection-concurrentset` | Same counter: duplicates vs always correct |
+| `collection-concurrenthashmap` ↔ `collection-concurrentset` | Map vs `Set` view of the same `ConcurrentHashMap` |
 | `lock-reentrantlock` ↔ `lock-readwritelock`     | One thread at a time vs many readers at once      |
 
 ## Planned projects
