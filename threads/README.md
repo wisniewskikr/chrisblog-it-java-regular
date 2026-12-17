@@ -52,6 +52,15 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-synchronizer-phaser`           | `Phaser`                                | Hikers walk 3 stages — one leaves, one joins on the way              |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
+## Planned projects
+
+| Project                              | Topic                                                  | Description                                                                       | Companion                                    |
+|--------------------------------------|--------------------------------------------------------|-----------------------------------------------------------------------------------|----------------------------------------------|
+| `java-threads-thread-basics`         | `Thread`, `start()`, `join()`, daemon                  | 2 threads created by hand — `start()` vs `run()`, waiting with `join()`           | `future-runnable` — by hand vs from a pool   |
+| `java-threads-future-lost-exception` | `submit()` without `get()`, `UncaughtExceptionHandler` | Task throws an exception, nobody calls `get()` — the error is lost                | `future-exception` — error passed on vs lost |
+| `java-threads-executor-rejection`    | `ThreadPoolExecutor`, `RejectedExecutionHandler`       | Bounded queue full — `AbortPolicy` rejects, `CallerRunsPolicy` slows the producer | —                                            |
+| `java-virtualthreads-scale`          | `newVirtualThreadPerTaskExecutor()`                    | 10 000 tasks sleep 1 s — pool of 100 threads ~100 s, virtual threads ~1 s         | `virtualthreads-*-export/import` — limit of 4 vs no limit |
+
 ## Companion projects
 
 | Pair                                            | Difference                                        |
