@@ -10,6 +10,10 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-future-callable`               | `ExecutorService`, `Callable`, `Future` | 2 tasks run in parallel and return messages                          |
 | `java-threads-completablefuture-runasync`    | `CompletableFuture.runAsync()`          | 2 async tasks print messages — no result                             |
 | `java-threads-completablefuture-supplyasync` | `CompletableFuture.supplyAsync()`       | 2 async tasks return messages                                        |
+| `java-threads-completablefuture-chain`       | `thenCombine()`, `thenApply()`, `thenCompose()` | Pipeline: load → merge → process → save                      |
+| `java-threads-completablefuture-exception`   | `exceptionally()`, `handle()`           | Error in the middle of a chain                                       |
+| `java-threads-future-exception`              | `ExecutionException`                    | Task throws an exception, `get()` passes it on                       |
+| `java-threads-future-cancel`                 | `get(timeout)`, `cancel(true)`, interrupt | Stop a task that takes too long                                    |
 | `java-threads-synchronizer-countdownlatch`   | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
 | `java-threads-synchronizer-cyclicbarrier`    | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
 | `java-threads-synchronizer-semaphore`        | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
@@ -35,6 +39,9 @@ Educational projects showing how to work with threads in plain Java.
 |-------------------------------------------------|---------------------------------------------------|
 | `future-runnable` ↔ `future-callable`           | `Runnable` returns nothing, `Callable` returns data |
 | `runasync` ↔ `supplyasync`                      | `runAsync()` returns nothing, `supplyAsync()` returns data |
+| `supplyasync` ↔ `completablefuture-chain`       | One step vs a pipeline of steps                   |
+| `future-exception` ↔ `completablefuture-exception` | Error from `get()` vs error handled inside the chain |
+| `future-exception` ↔ `future-cancel`            | `get()` fails: task threw (`ExecutionException`) vs task too slow (`TimeoutException`) |
 | `action-future-export` ↔ `action-future-import` | Export returns nothing, import returns data       |
 | `action-completablefuture-export` ↔ `action-completablefuture-import` | `runAsync()` returns nothing, `supplyAsync()` returns data |
 | `action-future-*` ↔ `action-completablefuture-*` | Same scenario: `Future` vs `CompletableFuture`   |
@@ -50,16 +57,7 @@ Educational projects showing how to work with threads in plain Java.
 
 Not created yet.
 
-### Priority 1 — gaps in existing topics
-
-| Project                                      | Topic                                        | Description                                              |
-|----------------------------------------------|----------------------------------------------|----------------------------------------------------------|
-| `java-threads-completablefuture-chain`       | `thenApply()`, `thenCompose()`, `thenCombine()` | Pipeline: load → process → save                       |
-| `java-threads-completablefuture-exception`   | `exceptionally()`, `handle()`                | Error in the middle of a chain                           |
-| `java-threads-future-exception`              | `ExecutionException`                         | Task throws an exception, `get()` passes it on           |
-| `java-threads-future-cancel`                 | `cancel()`, `interrupt()`, `get(timeout)`    | Stop a task that takes too long                          |
-
-### Priority 2 — classic problems
+### Priority 1 — classic problems
 
 | Project                                         | Topic                                   | Description                                       |
 |-------------------------------------------------|-----------------------------------------|---------------------------------------------------|
@@ -71,7 +69,7 @@ Not created yet.
 | `java-threads-collection-concurrenthashmap`     | `ConcurrentHashMap`, `merge()`          | The same word counter — correct result            |
 | `java-threads-lock-readwritelock`               | `ReentrantReadWriteLock`                | Many readers at once, one writer alone            |
 
-### Priority 3 — extensions
+### Priority 2 — extensions
 
 | Project                                         | Topic                               | Description                                                   |
 |-------------------------------------------------|-------------------------------------|---------------------------------------------------------------|
@@ -86,8 +84,6 @@ Not created yet.
 
 | Pair                                                  | Difference                                                   |
 |-------------------------------------------------------|--------------------------------------------------------------|
-| `completablefuture-chain` ↔ `supplyasync`             | One step vs a pipeline of steps                              |
-| `future-exception` ↔ `completablefuture-exception`    | Error from `get()` vs error handled inside the chain          |
 | `deadlock-problem` ↔ `deadlock-lock-order`            | Opposite lock order (hangs) vs fixed order (works)           |
 | `producer-consumer-waitnotify` ↔ `producer-consumer-blockingqueue` | Hand-written buffer vs ready-made `BlockingQueue` |
 | `collection-hashmap-problem` ↔ `collection-concurrenthashmap` | Same counter: entries lost vs always correct          |
