@@ -46,6 +46,55 @@ Educational projects showing how to work with threads in plain Java.
 | `visibility-problem` ↔ `visibility-volatile`    | Same flag: plain field (change may be invisible) vs `volatile` (always visible) |
 | `visibility-volatile` ↔ `lock-atomic`           | `volatile` gives visibility only; `AtomicInteger` gives visibility and atomicity |
 
+## Planned projects
+
+Not created yet.
+
+### Priority 1 — gaps in existing topics
+
+| Project                                      | Topic                                        | Description                                              |
+|----------------------------------------------|----------------------------------------------|----------------------------------------------------------|
+| `java-threads-completablefuture-chain`       | `thenApply()`, `thenCompose()`, `thenCombine()` | Pipeline: load → process → save                       |
+| `java-threads-completablefuture-exception`   | `exceptionally()`, `handle()`                | Error in the middle of a chain                           |
+| `java-threads-future-exception`              | `ExecutionException`                         | Task throws an exception, `get()` passes it on           |
+| `java-threads-future-cancel`                 | `cancel()`, `interrupt()`, `get(timeout)`    | Stop a task that takes too long                          |
+
+### Priority 2 — classic problems
+
+| Project                                         | Topic                                   | Description                                       |
+|-------------------------------------------------|-----------------------------------------|---------------------------------------------------|
+| `java-threads-deadlock-problem`                 | 2 locks taken in opposite order         | Program hangs                                     |
+| `java-threads-deadlock-lock-order`              | Fixed lock order / `tryLock()`          | The same scenario, no deadlock                    |
+| `java-threads-producer-consumer-waitnotify`     | `wait()` / `notify()`                   | Buffer written by hand                            |
+| `java-threads-producer-consumer-blockingqueue`  | `BlockingQueue`                         | The same buffer, ready-made class                 |
+| `java-threads-collection-hashmap-problem`       | `HashMap` used by many threads          | Word counter — entries lost                       |
+| `java-threads-collection-concurrenthashmap`     | `ConcurrentHashMap`, `merge()`          | The same word counter — correct result            |
+| `java-threads-lock-readwritelock`               | `ReentrantReadWriteLock`                | Many readers at once, one writer alone            |
+
+### Priority 3 — extensions
+
+| Project                                         | Topic                               | Description                                                   |
+|-------------------------------------------------|-------------------------------------|---------------------------------------------------------------|
+| `java-threads-scheduled-executor`               | `ScheduledExecutorService`          | Task repeated every N seconds (e.g. heartbeat)                |
+| `java-threads-forkjoin-recursivetask`           | `ForkJoinPool`, `RecursiveTask`     | Sum of a large array, split recursively                       |
+| `java-threads-threadlocal`                      | `ThreadLocal`                       | Per-thread context, and a leak in a thread pool               |
+| `java-virtualthreads-scopedvalue`               | `ScopedValue`                       | Successor of `ThreadLocal` for virtual threads                |
+| `java-virtualthreads-structured-concurrency`    | `StructuredTaskScope` (preview)     | Subtasks treated as one unit — needs `--enable-preview`       |
+| `java-threads-synchronizer-phaser`              | `Phaser`                            | Barrier with a changing number of parties                     |
+
+### Planned companion projects
+
+| Pair                                                  | Difference                                                   |
+|-------------------------------------------------------|--------------------------------------------------------------|
+| `completablefuture-chain` ↔ `supplyasync`             | One step vs a pipeline of steps                              |
+| `future-exception` ↔ `completablefuture-exception`    | Error from `get()` vs error handled inside the chain          |
+| `deadlock-problem` ↔ `deadlock-lock-order`            | Opposite lock order (hangs) vs fixed order (works)           |
+| `producer-consumer-waitnotify` ↔ `producer-consumer-blockingqueue` | Hand-written buffer vs ready-made `BlockingQueue` |
+| `collection-hashmap-problem` ↔ `collection-concurrenthashmap` | Same counter: entries lost vs always correct          |
+| `lock-reentrantlock` ↔ `lock-readwritelock`           | One thread at a time vs many readers at once                 |
+| `threadlocal` ↔ `scopedvalue`                         | Mutable per-thread value vs immutable value bound to a scope |
+| `cyclicbarrier` ↔ `phaser`                            | Fixed number of parties vs parties can join and leave        |
+
 ## Future vs CompletableFuture
 
 | Feature               | `Future`                                   | `CompletableFuture`                                      |
