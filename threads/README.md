@@ -44,6 +44,12 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-collection-hashset-problem`    | `HashSet` used by many threads          | Unique users counter — duplicates and lost users                     |
 | `java-threads-collection-concurrentset`      | `ConcurrentHashMap.newKeySet()`         | The same unique users counter — correct result                       |
 | `java-threads-lock-readwritelock`            | `ReentrantReadWriteLock`                | 3 readers read at once, 1 writer writes alone                        |
+| `java-threads-scheduled-executor`            | `ScheduledExecutorService`              | Heartbeat every second, one-time reminder after 2 s                  |
+| `java-threads-forkjoin-recursivetask`        | `ForkJoinPool`, `RecursiveTask`         | Sum of 50 000 000 numbers, split recursively                         |
+| `java-threads-threadlocal`                   | `ThreadLocal`                           | Current user per thread — leaks in a pool without `remove()`         |
+| `java-virtualthreads-scopedvalue`            | `ScopedValue` (preview in Java 21)      | The same current user, bound to a scope — no leak possible           |
+| `java-virtualthreads-structured-concurrency` | `StructuredTaskScope` (preview)         | User and orders loaded in parallel — one failure cancels the other   |
+| `java-threads-synchronizer-phaser`           | `Phaser`                                | Hikers walk 3 stages — one leaves, one joins on the way              |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
@@ -74,28 +80,9 @@ Educational projects showing how to work with threads in plain Java.
 | `collection-hashset-problem` ↔ `collection-concurrentset` | Same counter: duplicates vs always correct |
 | `collection-concurrenthashmap` ↔ `collection-concurrentset` | Map vs `Set` view of the same `ConcurrentHashMap` |
 | `lock-reentrantlock` ↔ `lock-readwritelock`     | One thread at a time vs many readers at once      |
-
-## Planned projects
-
-Not created yet.
-
-### Priority 2 — extensions
-
-| Project                                         | Topic                               | Description                                                   |
-|-------------------------------------------------|-------------------------------------|---------------------------------------------------------------|
-| `java-threads-scheduled-executor`               | `ScheduledExecutorService`          | Task repeated every N seconds (e.g. heartbeat)                |
-| `java-threads-forkjoin-recursivetask`           | `ForkJoinPool`, `RecursiveTask`     | Sum of a large array, split recursively                       |
-| `java-threads-threadlocal`                      | `ThreadLocal`                       | Per-thread context, and a leak in a thread pool               |
-| `java-virtualthreads-scopedvalue`               | `ScopedValue`                       | Successor of `ThreadLocal` for virtual threads                |
-| `java-virtualthreads-structured-concurrency`    | `StructuredTaskScope` (preview)     | Subtasks treated as one unit — needs `--enable-preview`       |
-| `java-threads-synchronizer-phaser`              | `Phaser`                            | Barrier with a changing number of parties                     |
-
-### Planned companion projects
-
-| Pair                                                  | Difference                                                   |
-|-------------------------------------------------------|--------------------------------------------------------------|
-| `threadlocal` ↔ `scopedvalue`                         | Mutable per-thread value vs immutable value bound to a scope |
-| `cyclicbarrier` ↔ `phaser`                            | Fixed number of parties vs parties can join and leave        |
+| `threadlocal` ↔ `scopedvalue`                   | Mutable per-thread value vs immutable value bound to a scope |
+| `cyclicbarrier` ↔ `phaser`                      | Fixed number of parties vs parties can join and leave |
+| `completablefuture-chain` ↔ `structured-concurrency` | Failure does not cancel other tasks vs failure cancels the whole scope |
 
 ## Future vs CompletableFuture
 
