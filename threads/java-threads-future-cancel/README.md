@@ -69,7 +69,7 @@ main: get() after cancel throws CancellationException
 | Project                              | Difference                                     |
 |--------------------------------------|------------------------------------------------|
 | `java-threads-future-exception`      | `get()` throws `ExecutionException` — task failed |
-| `java-threads-action-future-export`  | Same kind of export, runs to the end           |
+| `java-threads-future-export`  | Same kind of export, runs to the end           |
 
 ## Project structure
 

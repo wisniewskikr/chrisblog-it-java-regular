@@ -17,14 +17,14 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-synchronizer-countdownlatch`   | `CountDownLatch`                        | Main thread waits until 2 tasks finish                               |
 | `java-threads-synchronizer-cyclicbarrier`    | `CyclicBarrier`                         | 2 tasks wait for each other at a barrier                             |
 | `java-threads-synchronizer-semaphore`        | `Semaphore`                             | Only 1 of 2 threads may use a shared resource at a time              |
-| `java-threads-action-future-export`          | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
-| `java-threads-action-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
-| `java-threads-action-completablefuture-export` | `CompletableFuture.runAsync()`, `allOf()` | Export as above, written with `CompletableFuture`                  |
-| `java-threads-action-completablefuture-import` | `CompletableFuture.supplyAsync()`, `allOf()` | Import as above, written with `CompletableFuture`               |
-| `java-virtualthreads-action-future-export`   | Virtual threads, `Future`, `Semaphore`  | `action-future-export` with one virtual thread per task, max 4 saves at once |
-| `java-virtualthreads-action-future-import`   | Virtual threads, `Future`, `Semaphore`  | `action-future-import` with one virtual thread per task, max 4 loads at once |
-| `java-virtualthreads-action-completablefuture-export` | Virtual threads, `CompletableFuture`, `Semaphore` | `action-completablefuture-export` with one virtual thread per task |
-| `java-virtualthreads-action-completablefuture-import` | Virtual threads, `CompletableFuture`, `Semaphore` | `action-completablefuture-import` with one virtual thread per task |
+| `java-threads-future-export`          | `ExecutorService`, `Runnable`           | Simulated export — 10 records saved in parallel (pool of 4 threads)  |
+| `java-threads-future-import`          | `ExecutorService`, `Callable`, `Future` | Simulated import — 10 records loaded in parallel, results collected  |
+| `java-threads-completablefuture-export` | `CompletableFuture.runAsync()`, `allOf()` | Export as above, written with `CompletableFuture`                  |
+| `java-threads-completablefuture-import` | `CompletableFuture.supplyAsync()`, `allOf()` | Import as above, written with `CompletableFuture`               |
+| `java-virtualthreads-future-export`   | Virtual threads, `Future`, `Semaphore`  | `future-export` with one virtual thread per task, max 4 saves at once |
+| `java-virtualthreads-future-import`   | Virtual threads, `Future`, `Semaphore`  | `future-import` with one virtual thread per task, max 4 loads at once |
+| `java-virtualthreads-completablefuture-export` | Virtual threads, `CompletableFuture`, `Semaphore` | `completablefuture-export` with one virtual thread per task |
+| `java-virtualthreads-completablefuture-import` | Virtual threads, `CompletableFuture`, `Semaphore` | `completablefuture-import` with one virtual thread per task |
 | `java-threads-lock-race-condition`           | `count++` without a lock                | 2 threads increment a counter 10 000 times each — result < 20 000    |
 | `java-threads-lock-synchronized`             | `synchronized`                          | The same counter, protected with `synchronized` — result = 20 000    |
 | `java-threads-lock-atomic`                   | `AtomicInteger`                         | The same counter, without a lock — result = 20 000                   |
@@ -61,10 +61,10 @@ Educational projects showing how to work with threads in plain Java.
 | `supplyasync` ↔ `completablefuture-chain`       | One step vs a pipeline of steps                   |
 | `future-exception` ↔ `completablefuture-exception` | Error from `get()` vs error handled inside the chain |
 | `future-exception` ↔ `future-cancel`            | `get()` fails: task threw (`ExecutionException`) vs task too slow (`TimeoutException`) |
-| `action-future-export` ↔ `action-future-import` | Export returns nothing, import returns data       |
-| `action-completablefuture-export` ↔ `action-completablefuture-import` | `runAsync()` returns nothing, `supplyAsync()` returns data |
-| `action-future-*` ↔ `action-completablefuture-*` | Same scenario: `Future` vs `CompletableFuture`   |
-| `java-threads-action-*` ↔ `java-virtualthreads-action-*` | Same scenario: pool of 4 platform threads vs one virtual thread per task + `Semaphore(4)` |
+| `future-export` ↔ `future-import` | Export returns nothing, import returns data       |
+| `completablefuture-export` ↔ `completablefuture-import` | `runAsync()` returns nothing, `supplyAsync()` returns data |
+| `future-export/import` ↔ `completablefuture-export/import` | Same scenario: `Future` vs `CompletableFuture`   |
+| `java-threads-*-export/import` ↔ `java-virtualthreads-*-export/import` | Same scenario: pool of 4 platform threads vs one virtual thread per task + `Semaphore(4)` |
 | `countdownlatch` ↔ `cyclicbarrier`              | Latch: main thread waits for workers; barrier: workers wait for each other |
 | `lock-race-condition` ↔ `lock-synchronized`     | Same counter: no lock (increments lost) vs `synchronized` (always 20 000) |
 | `lock-synchronized` ↔ `lock-atomic`             | Same counter: lock (`synchronized`) vs no lock (`AtomicInteger`, CAS) |

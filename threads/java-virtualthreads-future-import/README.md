@@ -3,8 +3,8 @@
 Educational project showing how to work with **virtual threads** in plain Java using **ExecutorService**, **Callable** and **Future**.
 It simulates an import: 10 records are "loaded" in parallel (e.g. from an external system), progress is printed as each load finishes, and all loaded records are collected at the end.
 
-Same scenario as `java-threads-action-future-import`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
-Companion of `java-virtualthreads-action-future-export`. The difference: export tasks return nothing (`Runnable`), import tasks return data (`Callable` → `Future`).
+Same scenario as `java-threads-future-import`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
+Companion of `java-virtualthreads-future-export`. The difference: export tasks return nothing (`Runnable`), import tasks return data (`Callable` → `Future`).
 
 ## Classes
 
@@ -29,7 +29,7 @@ Companion of `java-virtualthreads-action-future-export`. The difference: export 
 
 ## Platform threads vs virtual threads version
 
-| Step                    | `java-threads-action-future-import` | `java-virtualthreads-action-future-import`   |
+| Step                    | `java-threads-future-import` | `java-virtualthreads-future-import`   |
 |-------------------------|-------------------------------------|----------------------------------------------|
 | Executor                | `newFixedThreadPool(4)`             | `newThreadPerTaskExecutor(virtual factory)`  |
 | Threads created         | 4, reused                           | 10, one per task                             |
@@ -63,7 +63,7 @@ Import finished. Imported records: [Record-1, Record-2, ..., Record-10]
 ## Project structure
 
 ```
-java-virtualthreads-action-future-import/
+java-virtualthreads-future-import/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

@@ -3,7 +3,7 @@
 Educational project showing how to work with **virtual threads** in plain Java using **ExecutorService**.
 It simulates an export: 10 records are "saved" in parallel (e.g. to a database) and progress is printed as each save finishes.
 
-Same scenario as `java-threads-action-future-export`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
+Same scenario as `java-threads-future-export`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
 
 ## Classes
 
@@ -28,7 +28,7 @@ Same scenario as `java-threads-action-future-export`, but each task gets its own
 
 ## Platform threads vs virtual threads version
 
-| Step                    | `java-threads-action-future-export` | `java-virtualthreads-action-future-export`   |
+| Step                    | `java-threads-future-export` | `java-virtualthreads-future-export`   |
 |-------------------------|-------------------------------------|----------------------------------------------|
 | Executor                | `newFixedThreadPool(4)`             | `newThreadPerTaskExecutor(virtual factory)`  |
 | Threads created         | 4, reused                           | 10, one per task                             |
@@ -62,7 +62,7 @@ Export finished.
 ## Project structure
 
 ```
-java-virtualthreads-action-future-export/
+java-virtualthreads-future-export/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

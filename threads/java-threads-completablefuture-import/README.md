@@ -3,8 +3,8 @@
 Educational project showing how to work with threads in plain Java using **CompletableFuture**.
 It simulates an import: 10 records are "loaded" in parallel (e.g. from an external system), progress is printed as each load finishes, and all loaded records are collected at the end.
 
-Same scenario as `java-threads-action-future-import`, written with `CompletableFuture` instead of `Callable` + `Future`.
-Companion of `java-threads-action-completablefuture-export`. The difference: export tasks return nothing (`runAsync()`), import tasks return data (`supplyAsync()`).
+Same scenario as `java-threads-future-import`, written with `CompletableFuture` instead of `Callable` + `Future`.
+Companion of `java-threads-completablefuture-export`. The difference: export tasks return nothing (`runAsync()`), import tasks return data (`supplyAsync()`).
 
 ## Classes
 
@@ -31,7 +31,7 @@ Companion of `java-threads-action-completablefuture-export`. The difference: exp
 
 ## Future vs CompletableFuture version
 
-| Step              | `action-future-import`                 | `action-completablefuture-import`           |
+| Step              | `future-import`                 | `completablefuture-import`           |
 |-------------------|----------------------------------------|---------------------------------------------|
 | Start a task      | `executor.submit(callable)`            | `supplyAsync(supplier, executor)`           |
 | Report progress   | Inside the task                        | Chained step — `thenApply()`                |
@@ -65,7 +65,7 @@ Import finished. Imported records: [Record-1, Record-2, ..., Record-10]
 ## Project structure
 
 ```
-java-threads-action-completablefuture-import/
+java-threads-completablefuture-import/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

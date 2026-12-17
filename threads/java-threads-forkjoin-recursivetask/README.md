@@ -80,8 +80,8 @@ Expected sum:   1250000025000000
 
 | Project                                | Difference                                     |
 |----------------------------------------|------------------------------------------------|
-| `java-threads-action-future-import`    | Fixed list of tasks, no splitting              |
-| `java-virtualthreads-action-future-import` | Tasks that wait (I/O), not compute         |
+| `java-threads-future-import`    | Fixed list of tasks, no splitting              |
+| `java-virtualthreads-future-import` | Tasks that wait (I/O), not compute         |
 
 ## Project structure
 

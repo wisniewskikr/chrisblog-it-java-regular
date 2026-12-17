@@ -3,8 +3,8 @@
 Educational project showing how to work with **virtual threads** in plain Java using **CompletableFuture**.
 It simulates an import: 10 records are "loaded" in parallel (e.g. from an external system), progress is printed as each load finishes, and all loaded records are collected at the end.
 
-Same scenario as `java-threads-action-completablefuture-import`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
-Companion of `java-virtualthreads-action-completablefuture-export`. The difference: export tasks return nothing (`runAsync()`), import tasks return data (`supplyAsync()`).
+Same scenario as `java-threads-completablefuture-import`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
+Companion of `java-virtualthreads-completablefuture-export`. The difference: export tasks return nothing (`runAsync()`), import tasks return data (`supplyAsync()`).
 
 ## Classes
 
@@ -30,7 +30,7 @@ Companion of `java-virtualthreads-action-completablefuture-export`. The differen
 
 ## Platform threads vs virtual threads version
 
-| Step                    | `java-threads-action-completablefuture-import` | `java-virtualthreads-action-completablefuture-import` |
+| Step                    | `java-threads-completablefuture-import` | `java-virtualthreads-completablefuture-import` |
 |-------------------------|------------------------------------------------|-------------------------------------------------------|
 | Executor                | `newFixedThreadPool(4)`                        | `newThreadPerTaskExecutor(virtual factory)`           |
 | Threads created         | 4, reused                                      | 10, one per task                                      |
@@ -64,7 +64,7 @@ Import finished. Imported records: [Record-1, Record-2, ..., Record-10]
 ## Project structure
 
 ```
-java-virtualthreads-action-completablefuture-import/
+java-virtualthreads-completablefuture-import/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

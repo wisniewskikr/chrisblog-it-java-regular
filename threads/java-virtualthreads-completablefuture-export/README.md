@@ -3,7 +3,7 @@
 Educational project showing how to work with **virtual threads** in plain Java using **CompletableFuture**.
 It simulates an export: 10 records are "saved" in parallel (e.g. to a database) and progress is printed as each save finishes.
 
-Same scenario as `java-threads-action-completablefuture-export`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
+Same scenario as `java-threads-completablefuture-export`, but each task gets its own virtual thread instead of a pool of 4 platform threads.
 
 ## Classes
 
@@ -28,7 +28,7 @@ Same scenario as `java-threads-action-completablefuture-export`, but each task g
 
 ## Platform threads vs virtual threads version
 
-| Step                    | `java-threads-action-completablefuture-export` | `java-virtualthreads-action-completablefuture-export` |
+| Step                    | `java-threads-completablefuture-export` | `java-virtualthreads-completablefuture-export` |
 |-------------------------|------------------------------------------------|-------------------------------------------------------|
 | Executor                | `newFixedThreadPool(4)`                        | `newThreadPerTaskExecutor(virtual factory)`           |
 | Threads created         | 4, reused                                      | 10, one per task                                      |
@@ -62,7 +62,7 @@ Export finished.
 ## Project structure
 
 ```
-java-virtualthreads-action-completablefuture-export/
+java-virtualthreads-completablefuture-export/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java

@@ -3,7 +3,7 @@
 Educational project showing how to work with threads in plain Java using **CompletableFuture**.
 It simulates an export: 10 records are "saved" in parallel (e.g. to a database) and progress is printed as each save finishes.
 
-Same scenario as `java-threads-action-future-export`, written with `CompletableFuture` instead of `ExecutorService.submit()`.
+Same scenario as `java-threads-future-export`, written with `CompletableFuture` instead of `ExecutorService.submit()`.
 
 ## Classes
 
@@ -28,7 +28,7 @@ Same scenario as `java-threads-action-future-export`, written with `CompletableF
 
 ## Future vs CompletableFuture version
 
-| Step              | `action-future-export`                    | `action-completablefuture-export`         |
+| Step              | `future-export`                    | `completablefuture-export`         |
 |-------------------|-------------------------------------------|-------------------------------------------|
 | Start a task      | `executor.submit(task)`                   | `runAsync(task, executor)`                |
 | Report progress   | Inside the task                           | Chained step — `thenRun()`                |
@@ -61,7 +61,7 @@ Export finished.
 ## Project structure
 
 ```
-java-threads-action-completablefuture-export/
+java-threads-completablefuture-export/
 ├── .vscode/settings.json
 ├── src/
 │   ├── Main.java
