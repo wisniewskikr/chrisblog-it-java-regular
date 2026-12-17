@@ -31,6 +31,13 @@ Educational projects showing how to work with threads in plain Java.
 | `java-threads-lock-reentrantlock`            | `ReentrantLock`, `tryLock()`            | The same counter, protected with a lock that can time out — result = 20 000 |
 | `java-threads-visibility-problem`            | Plain `boolean` flag                    | Worker thread may never see `running = false` — loop does not stop   |
 | `java-threads-visibility-volatile`           | `volatile`                              | The same flag, `volatile` — worker always stops                      |
+| `java-threads-deadlock-problem`              | 2 locks taken in opposite order         | Transfers `A → B` and `B → A` hang — deadlock detected after 2 s     |
+| `java-threads-deadlock-lock-order`           | Fixed lock order                        | The same transfers, locks always taken in the same order — no deadlock |
+| `java-threads-producer-consumer-waitnotify`  | `wait()` / `notifyAll()`                | Hand-written buffer of 3 — fast producer, slow consumer              |
+| `java-threads-producer-consumer-blockingqueue` | `BlockingQueue`                       | The same scenario with `ArrayBlockingQueue`                          |
+| `java-threads-collection-hashmap-problem`    | `HashMap` used by many threads          | Word counter — counts and entries lost                               |
+| `java-threads-collection-concurrenthashmap`  | `ConcurrentHashMap`, `merge()`          | The same word counter — correct result                               |
+| `java-threads-lock-readwritelock`            | `ReentrantReadWriteLock`                | 3 readers read at once, 1 writer writes alone                        |
 | `old`                                        | —                                       | Old projects handling threads                                        |
 
 ## Companion projects
@@ -52,22 +59,14 @@ Educational projects showing how to work with threads in plain Java.
 | `lock-synchronized` ↔ `lock-reentrantlock`      | Same counter: implicit lock vs explicit lock with timeout (`tryLock()`) |
 | `visibility-problem` ↔ `visibility-volatile`    | Same flag: plain field (change may be invisible) vs `volatile` (always visible) |
 | `visibility-volatile` ↔ `lock-atomic`           | `volatile` gives visibility only; `AtomicInteger` gives visibility and atomicity |
+| `deadlock-problem` ↔ `deadlock-lock-order`      | Opposite lock order (hangs) vs fixed order (works) |
+| `producer-consumer-waitnotify` ↔ `producer-consumer-blockingqueue` | Hand-written buffer vs ready-made `BlockingQueue` |
+| `collection-hashmap-problem` ↔ `collection-concurrenthashmap` | Same counter: entries lost vs always correct |
+| `lock-reentrantlock` ↔ `lock-readwritelock`     | One thread at a time vs many readers at once      |
 
 ## Planned projects
 
 Not created yet.
-
-### Priority 1 — classic problems
-
-| Project                                         | Topic                                   | Description                                       |
-|-------------------------------------------------|-----------------------------------------|---------------------------------------------------|
-| `java-threads-deadlock-problem`                 | 2 locks taken in opposite order         | Program hangs                                     |
-| `java-threads-deadlock-lock-order`              | Fixed lock order / `tryLock()`          | The same scenario, no deadlock                    |
-| `java-threads-producer-consumer-waitnotify`     | `wait()` / `notify()`                   | Buffer written by hand                            |
-| `java-threads-producer-consumer-blockingqueue`  | `BlockingQueue`                         | The same buffer, ready-made class                 |
-| `java-threads-collection-hashmap-problem`       | `HashMap` used by many threads          | Word counter — entries lost                       |
-| `java-threads-collection-concurrenthashmap`     | `ConcurrentHashMap`, `merge()`          | The same word counter — correct result            |
-| `java-threads-lock-readwritelock`               | `ReentrantReadWriteLock`                | Many readers at once, one writer alone            |
 
 ### Priority 2 — extensions
 
@@ -84,10 +83,6 @@ Not created yet.
 
 | Pair                                                  | Difference                                                   |
 |-------------------------------------------------------|--------------------------------------------------------------|
-| `deadlock-problem` ↔ `deadlock-lock-order`            | Opposite lock order (hangs) vs fixed order (works)           |
-| `producer-consumer-waitnotify` ↔ `producer-consumer-blockingqueue` | Hand-written buffer vs ready-made `BlockingQueue` |
-| `collection-hashmap-problem` ↔ `collection-concurrenthashmap` | Same counter: entries lost vs always correct          |
-| `lock-reentrantlock` ↔ `lock-readwritelock`           | One thread at a time vs many readers at once                 |
 | `threadlocal` ↔ `scopedvalue`                         | Mutable per-thread value vs immutable value bound to a scope |
 | `cyclicbarrier` ↔ `phaser`                            | Fixed number of parties vs parties can join and leave        |
 
